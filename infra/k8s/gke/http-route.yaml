@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: expert-bell-5615cb35b1-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-1-backstractelb-63a5b5-coll-06fd865a1c324030a90aa5e918e6fa65
+      backendRefs:
+        - name: expert-bell-5615cb35b1-srv
+          port: 80

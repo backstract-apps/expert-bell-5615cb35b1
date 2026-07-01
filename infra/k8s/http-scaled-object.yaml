@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: expert-bell-5615cb35b1-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-63a5b5-coll-06fd865a1c324030a90aa5e918e6fa65/ # e.g. /infallible-naveen-... expert-bell-5615cb35b1/
+  scaleTargetRef:
+    name: expert-bell-5615cb35b1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: expert-bell-5615cb35b1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
